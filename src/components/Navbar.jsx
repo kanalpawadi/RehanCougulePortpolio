@@ -55,31 +55,32 @@ export default function Navbar({ onOpenRegister }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3 bg-[#FAF9F5]/90 dark:bg-[#0c0e14]/90 backdrop-blur-md shadow-sm border-b border-slate-200/90 dark:border-slate-800'
-          : 'py-5 bg-transparent'
+          ? 'py-2.5 sm:py-3 bg-[#FAF9F5]/90 dark:bg-[#0c0e14]/90 backdrop-blur-md shadow-sm border-b border-slate-200/90 dark:border-slate-800'
+          : 'py-4 sm:py-5 bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2">
+          
+          {/* Brand Logo & Name */}
           <a
             href="#about"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0 flex-shrink"
           >
-            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-600 to-indigo-600 p-[2px] shadow-md shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-shadow">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-600 to-indigo-600 p-[2px] shadow-md shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-shadow flex-shrink-0">
               <div className="w-full h-full rounded-[10px] bg-slate-900 flex items-center justify-center">
-                <span className="font-heading font-black text-lg text-transparent bg-clip-text bg-gradient-to-tr from-purple-400 to-pink-400">
+                <span className="font-heading font-black text-base sm:text-lg text-transparent bg-clip-text bg-gradient-to-tr from-purple-400 to-pink-400">
                   RC
                 </span>
               </div>
             </div>
-            <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-heading font-extrabold text-sm sm:text-base md:text-lg lg:text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors truncate">
                 {personalInfo.name}
               </span>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide flex items-center gap-1.5">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                CTO & Tech Consultant
+              <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide flex items-center gap-1.5 truncate">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+                <span className="truncate">CTO & Tech Consultant</span>
               </span>
             </div>
           </a>
@@ -93,7 +94,7 @@ export default function Navbar({ onOpenRegister }) {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  className={`relative px-2.5 xl:px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'text-purple-700 dark:text-purple-400 font-bold'
                       : 'text-slate-700 dark:text-slate-300 hover:text-purple-700 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
@@ -113,31 +114,32 @@ export default function Navbar({ onOpenRegister }) {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
             <ThemeToggle />
 
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => onOpenRegister()}
-              className="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 hover:from-purple-500 hover:to-pink-500 shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/40 transition-all duration-300 cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 hover:from-purple-500 hover:to-pink-500 shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/40 transition-all duration-300 cursor-pointer"
             >
               <GraduationCap className="w-4 h-4" />
-              <span>Enroll in Course</span>
+              <span>Enroll</span>
             </motion.button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
-            <ThemeToggle />
+          {/* Mobile Menu Button & Mobile Theme Toggle */}
+          <div className="flex sm:hidden items-center gap-1.5 flex-shrink-0">
+            <ThemeToggle className="p-2" />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-purple-600 focus:outline-none"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-purple-600 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
+
         </div>
       </div>
 
@@ -149,7 +151,7 @@ export default function Navbar({ onOpenRegister }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0c0e14] px-4 pt-3 pb-6 shadow-2xl"
+            className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0c0e14] px-4 pt-3 pb-6 shadow-2xl overflow-hidden"
           >
             <div className="grid grid-cols-2 gap-2 mb-4">
               {navLinks.map((link) => {
@@ -159,9 +161,9 @@ export default function Navbar({ onOpenRegister }) {
                     key={link.label}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
                       isActive
-                        ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold'
+                        ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold border border-purple-200 dark:border-purple-800/60'
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -177,9 +179,9 @@ export default function Navbar({ onOpenRegister }) {
                   setMobileMenuOpen(false);
                   onOpenRegister();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg shadow-purple-600/30"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg shadow-purple-600/30"
               >
-                <GraduationCap className="w-5 h-5" />
+                <GraduationCap className="w-4 h-4" />
                 <span>Enroll in Flagship Bootcamp</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
