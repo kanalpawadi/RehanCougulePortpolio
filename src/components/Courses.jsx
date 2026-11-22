@@ -38,7 +38,7 @@ export default function Courses({ onSelectCourse }) {
   };
 
   return (
-    <section id="courses" className="py-24 relative overflow-hidden bg-glow-mesh">
+    <section id="courses" className="py-24 relative overflow-hidden bg-cloud-mesh transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -88,7 +88,7 @@ export default function Courses({ onSelectCourse }) {
                   className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                     isActive
                       ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm'
                   }`}
                 >
                   {category}
@@ -105,7 +105,7 @@ export default function Courses({ onSelectCourse }) {
               placeholder="Search courses, topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 shadow-sm"
+              className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 shadow-sm transition-all"
             />
           </div>
 
@@ -123,7 +123,7 @@ export default function Courses({ onSelectCourse }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: index * 0.08 }}
-                className="glass-card rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300 shadow-xl"
+                className="glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col justify-between group hover:-translate-y-2 transition-all duration-300 shadow-sm hover:shadow-xl"
               >
                 <div>
                   {/* Poster Thumbnail */}
@@ -138,18 +138,18 @@ export default function Courses({ onSelectCourse }) {
 
                     {/* Tag Badge */}
                     <div className="absolute top-3.5 left-3.5">
-                      <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-600/90 backdrop-blur-md text-white shadow-md">
+                      <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-600 text-white shadow-md">
                         {course.tag}
                       </span>
                     </div>
 
                     {/* Rating & Enrollment */}
                     <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs text-white">
-                      <div className="flex items-center gap-1 bg-slate-950/70 backdrop-blur-md px-2.5 py-1 rounded-lg">
+                      <div className="flex items-center gap-1 bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg">
                         <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                         <span className="font-bold">{course.rating}</span>
                       </div>
-                      <div className="flex items-center gap-1 bg-slate-950/70 backdrop-blur-md px-2.5 py-1 rounded-lg">
+                      <div className="flex items-center gap-1 bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg">
                         <Users className="w-3.5 h-3.5 text-purple-300" />
                         <span>{course.enrolledCount} Enrolled</span>
                       </div>
@@ -159,17 +159,17 @@ export default function Courses({ onSelectCourse }) {
                   {/* Body Content */}
                   <div className="p-6">
                     <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
-                      <Clock className="w-3.5 h-3.5 text-purple-500" />
-                      <span>{course.duration}</span>
+                      <Clock className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                      <span className="font-semibold">{course.duration}</span>
                       <span>•</span>
-                      <span className="text-purple-600 dark:text-purple-400 font-semibold">{course.level}</span>
+                      <span className="text-purple-700 dark:text-purple-400 font-semibold">{course.level}</span>
                     </div>
 
                     <h3 className="font-heading font-extrabold text-xl text-slate-900 dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                       {course.title}
                     </h3>
 
-                    <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                    <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
                       {course.description}
                     </p>
 
@@ -177,7 +177,7 @@ export default function Courses({ onSelectCourse }) {
                     <div className="space-y-1.5 mb-5">
                       {course.features.slice(0, 3).map((feat, i) => (
                         <div key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -186,9 +186,9 @@ export default function Courses({ onSelectCourse }) {
                     {/* Curriculum Toggle Button */}
                     <button
                       onClick={() => toggleCurriculum(course.id)}
-                      className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-300 flex items-center gap-1.5 mb-4"
+                      className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-300 flex items-center gap-1.5 mb-4 cursor-pointer"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-purple-500" />
+                      <BookOpen className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                       <span>{isCurriculumOpen ? "Hide Syllabus Modules" : "Preview Syllabus Modules"}</span>
                       {isCurriculumOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
@@ -200,12 +200,12 @@ export default function Courses({ onSelectCourse }) {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="space-y-2 mb-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs"
+                          className="space-y-2 mb-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs"
                         >
                           {course.curriculum.map((cModule, mIdx) => (
-                            <div key={mIdx} className="border-b last:border-0 border-slate-200 dark:border-slate-700/60 pb-1.5 last:pb-0">
-                              <span className="font-bold text-purple-600 dark:text-purple-400">{cModule.module}: {cModule.title}</span>
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{cModule.topics}</p>
+                            <div key={mIdx} className="border-b last:border-0 border-slate-200 dark:border-slate-700/60 pb-2 last:pb-0">
+                              <span className="font-bold text-purple-700 dark:text-purple-400">{cModule.module}: {cModule.title}</span>
+                              <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">{cModule.topics}</p>
                             </div>
                           ))}
                         </motion.div>
@@ -219,7 +219,7 @@ export default function Courses({ onSelectCourse }) {
                 <div className="p-6 pt-0">
                   <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between mb-4">
                     <div>
-                      <div className="text-[11px] text-slate-400 font-medium">Program Fee</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Program Fee</div>
                       <div className="flex items-baseline gap-2">
                         <span className="font-heading font-black text-xl text-slate-900 dark:text-white">
                           {course.fee}
@@ -227,13 +227,13 @@ export default function Courses({ onSelectCourse }) {
                         <span className="text-xs text-slate-400 line-through">
                           {course.originalFee}
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800/60">
                           {course.discount}
                         </span>
                       </div>
                     </div>
 
-                    <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 px-2.5 py-1 rounded-full border border-purple-200/60 dark:border-purple-800/60">
                       {course.status}
                     </span>
                   </div>
@@ -258,12 +258,12 @@ export default function Courses({ onSelectCourse }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-purple-900/40 via-indigo-900/40 to-slate-900/40 border border-purple-500/30 glass-panel text-center"
+          className="mt-16 rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 border border-purple-500/40 text-center shadow-xl"
         >
           <h3 className="font-heading font-black text-2xl sm:text-3xl text-white mb-3">
             Looking for Custom College Bootcamps or Corporate Training?
           </h3>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
+          <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto mb-6">
             Partnered with 32+ higher-education universities and corporate MNCs. Custom syllabi designed for institutional campus drives and corporate engineering upskilling.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -277,7 +277,7 @@ export default function Courses({ onSelectCourse }) {
               href="https://wa.me/917588171372?text=Hello%20Rehan%20Sir%2C%20our%20institution%20would%20like%20to%20discuss%20a%20campus%20training%20partnership."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-2xl text-sm font-bold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all"
+              className="px-6 py-3 rounded-2xl text-sm font-bold text-white bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600 transition-all"
             >
               Direct WhatsApp Discussion
             </a>

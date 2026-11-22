@@ -9,7 +9,7 @@ export function ThemeProvider({ children }) {
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
-      return 'dark'; // default to modern dark theme
+      return 'dark';
     } catch {
       return 'dark';
     }
@@ -20,14 +20,18 @@ export function ThemeProvider({ children }) {
     if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
+      root.setAttribute('data-theme', 'dark');
+      root.style.colorScheme = 'dark';
     } else {
       root.classList.add('light');
       root.classList.remove('dark');
+      root.setAttribute('data-theme', 'light');
+      root.style.colorScheme = 'light';
     }
     try {
       localStorage.setItem('rehan_portfolio_theme', theme);
     } catch (e) {
-      console.warn('LocalStorage not available:', e);
+      console.warn('LocalStorage error:', e);
     }
   }, [theme]);
 

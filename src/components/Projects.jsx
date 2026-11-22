@@ -15,7 +15,7 @@ export default function Projects() {
     : projectsData.filter(p => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-slate-100/50 dark:bg-slate-900/30">
+    <section id="projects" className="py-24 relative overflow-hidden bg-cloud-subtle transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -62,7 +62,7 @@ export default function Projects() {
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-600/30 scale-105'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm'
                 }`}
               >
                 {category}
@@ -85,7 +85,7 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.35, delay: index * 0.08 }}
-                className="glass-card rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 flex flex-col group hover:-translate-y-2 transition-all duration-300 shadow-xl"
+                className="glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col group hover:-translate-y-2 transition-all duration-300 shadow-sm hover:shadow-xl"
               >
                 {/* Thumbnail banner */}
                 <div className="relative h-52 w-full overflow-hidden">
@@ -99,14 +99,14 @@ export default function Projects() {
 
                   {/* Category Pill */}
                   <div className="absolute top-3.5 left-3.5">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/80 backdrop-blur-md text-purple-300 border border-purple-500/30">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-950/85 backdrop-blur-md text-purple-300 border border-purple-500/30">
                       {project.category}
                     </span>
                   </div>
 
                   {/* Primary Metric Badge */}
                   {project.metrics && project.metrics[0] && (
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-slate-950/75 backdrop-blur-md px-3 py-1 rounded-xl w-fit border border-emerald-500/20">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-xl w-fit border border-emerald-500/30">
                       <Activity className="w-3.5 h-3.5" />
                       <span>{project.metrics[0]}</span>
                     </div>
@@ -120,7 +120,7 @@ export default function Projects() {
                       {project.title}
                     </h3>
                     
-                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
+                    <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-4 line-clamp-3">
                       {project.summary}
                     </p>
 
@@ -129,7 +129,7 @@ export default function Projects() {
                       {project.techStack.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          className="px-2.5 py-0.5 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
                         >
                           {tech}
                         </span>

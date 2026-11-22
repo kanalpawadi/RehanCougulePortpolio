@@ -51,7 +51,7 @@ export default function Skills() {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-glow-mesh">
+    <section id="skills" className="py-24 relative overflow-hidden bg-cloud-mesh transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -97,7 +97,7 @@ export default function Skills() {
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 selectedCategory === 'all'
                   ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -113,7 +113,7 @@ export default function Skills() {
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
                     isActive
                       ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30'
-                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm'
                   }`}
                 >
                   {getCategoryIcon(cat.id)}
@@ -131,7 +131,7 @@ export default function Skills() {
               placeholder="Filter by skill, e.g. Spring, AWS..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 shadow-sm"
+              className="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 shadow-sm transition-all"
             />
           </div>
 
@@ -151,18 +151,18 @@ export default function Skills() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.25, delay: index * 0.03 }}
-                className="glass-card rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/80 hover:border-purple-500/60 transition-all hover:-translate-y-1 group"
+                className="glass-card rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 hover:border-purple-500/60 dark:hover:border-purple-500/60 transition-all hover:-translate-y-1 group shadow-sm hover:shadow-md"
               >
                 <div className="flex items-start justify-between mb-2.5">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded-md border border-purple-200/60 dark:border-purple-800/50">
                       {skill.category}
                     </span>
-                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white mt-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                    <h3 className="font-heading font-extrabold text-base text-slate-900 dark:text-white mt-1.5 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                       {skill.name}
                     </h3>
                   </div>
-                  <span className="font-heading font-black text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg">
+                  <span className="font-heading font-black text-sm text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg">
                     {skill.level}%
                   </span>
                 </div>
@@ -180,7 +180,7 @@ export default function Skills() {
 
                 <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1">
                   <span>Proficiency</span>
-                  <span className="font-medium">{skill.exp}</span>
+                  <span className="font-medium text-slate-700 dark:text-slate-300">{skill.exp}</span>
                 </div>
               </motion.div>
             ))}
@@ -192,7 +192,7 @@ export default function Skills() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-3xl p-6 sm:p-8 glass-panel border border-purple-200/60 dark:border-purple-900/40"
+          className="rounded-3xl p-6 sm:p-8 glass-panel border border-purple-200/80 dark:border-purple-900/40 shadow-sm"
         >
           <div className="flex flex-col md:flex-row items-center gap-6 justify-between">
             <div className="text-center md:text-left">

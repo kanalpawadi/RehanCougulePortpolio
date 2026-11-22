@@ -29,7 +29,7 @@ export default function EducationCerts() {
   };
 
   return (
-    <section id="education" className="py-24 relative overflow-hidden bg-glow-mesh">
+    <section id="education" className="py-24 relative overflow-hidden bg-cloud-mesh transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -70,7 +70,7 @@ export default function EducationCerts() {
           {/* Left Column: Education Timeline */}
           <div className="lg:col-span-6">
             <h3 className="font-heading font-black text-2xl text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400">
+              <div className="p-2.5 rounded-2xl bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <span>Formal Education</span>
@@ -89,13 +89,13 @@ export default function EducationCerts() {
                   {/* Timeline bullet dot */}
                   <div className="absolute left-1.5 top-2 w-5 h-5 rounded-full bg-white dark:bg-slate-900 border-4 border-purple-600 dark:border-purple-400 group-hover:scale-125 transition-transform shadow-md" />
 
-                  <div className="glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 transition-all hover:-translate-y-1">
+                  <div className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="px-2.5 py-0.5 rounded-md text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60">
+                      <span className="px-2.5 py-0.5 rounded-md text-xs font-bold text-emerald-800 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60">
                         {edu.grade}
                       </span>
                       <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 font-medium">
-                        <Calendar className="w-3.5 h-3.5 text-purple-500" />
+                        <Calendar className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                         {edu.duration}
                       </span>
                     </div>
@@ -104,12 +104,12 @@ export default function EducationCerts() {
                       {edu.degree}
                     </h4>
 
-                    <div className="text-xs sm:text-sm font-semibold text-purple-600 dark:text-purple-400 mb-2 flex items-center gap-1.5">
+                    <div className="text-xs sm:text-sm font-semibold text-purple-700 dark:text-purple-400 mb-2 flex items-center gap-1.5">
                       <Building className="w-3.5 h-3.5" />
                       <span>{edu.institution}</span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
                       {edu.description}
                     </p>
                   </div>
@@ -121,7 +121,7 @@ export default function EducationCerts() {
           {/* Right Column: Industry Certifications */}
           <div className="lg:col-span-6">
             <h3 className="font-heading font-black text-2xl text-slate-900 dark:text-white mb-6 flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-pink-500/15 text-pink-600 dark:text-pink-400">
+              <div className="p-2.5 rounded-2xl bg-pink-100 dark:bg-pink-500/15 text-pink-700 dark:text-pink-400">
                 <Award className="w-6 h-6" />
               </div>
               <span>Verified Certifications</span>
@@ -135,13 +135,13 @@ export default function EducationCerts() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.08 }}
-                  className="glass-card rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 relative overflow-hidden group hover:-translate-y-1 transition-all"
+                  className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 relative overflow-hidden group hover:-translate-y-1 transition-all shadow-sm hover:shadow-md"
                 >
                   <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${cert.color} text-white flex items-center justify-center mb-3 shadow-md`}>
                     {getCertIcon(cert.icon)}
                   </div>
 
-                  <span className="text-[10px] font-mono font-bold text-slate-400 block mb-1">
+                  <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 block mb-1">
                     {cert.code}
                   </span>
 
@@ -149,8 +149,8 @@ export default function EducationCerts() {
                     {cert.title}
                   </h4>
 
-                  <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                  <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>{cert.issuer}</span>
                   </div>
                 </motion.div>
@@ -162,7 +162,7 @@ export default function EducationCerts() {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 border border-purple-200/60 dark:border-purple-800/60"
+              className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 border border-purple-200 dark:border-purple-800/60 shadow-sm"
             >
               <div className="flex items-start gap-3">
                 <div className="p-2 rounded-xl bg-purple-600 text-white mt-1">
@@ -172,7 +172,7 @@ export default function EducationCerts() {
                   <h4 className="font-heading font-bold text-base text-slate-900 dark:text-white">
                     Validated Enterprise Standards
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
                     All coursework, curriculum architectures, and enterprise code patterns align with tier-1 MNC hiring rubrics and AWS/Azure cloud standards.
                   </p>
                 </div>

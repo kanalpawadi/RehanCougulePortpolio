@@ -55,7 +55,7 @@ export default function Navbar({ onOpenRegister }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3 bg-white/85 dark:bg-[#070b14]/85 backdrop-blur-md shadow-lg shadow-slate-900/5 dark:shadow-purple-950/20 border-b border-slate-200/80 dark:border-slate-800/80'
+          ? 'py-3 bg-[#FAF9F5]/90 dark:bg-[#0c0e14]/90 backdrop-blur-md shadow-sm border-b border-slate-200/90 dark:border-slate-800'
           : 'py-5 bg-transparent'
       }`}
     >
@@ -77,7 +77,7 @@ export default function Navbar({ onOpenRegister }) {
               <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                 {personalInfo.name}
               </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide flex items-center gap-1.5">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide flex items-center gap-1.5">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 CTO & Tech Consultant
               </span>
@@ -95,8 +95,8 @@ export default function Navbar({ onOpenRegister }) {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`relative px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'text-purple-600 dark:text-purple-400 font-semibold'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-slate-800/50'
+                      ? 'text-purple-700 dark:text-purple-400 font-bold'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-purple-700 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   {link.label}
@@ -132,7 +132,7 @@ export default function Navbar({ onOpenRegister }) {
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:text-purple-600 focus:outline-none"
+              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-purple-600 focus:outline-none"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -149,7 +149,7 @@ export default function Navbar({ onOpenRegister }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070b14]/95 backdrop-blur-xl px-4 pt-3 pb-6 shadow-2xl"
+            className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0c0e14] px-4 pt-3 pb-6 shadow-2xl"
           >
             <div className="grid grid-cols-2 gap-2 mb-4">
               {navLinks.map((link) => {
@@ -161,8 +161,8 @@ export default function Navbar({ onOpenRegister }) {
                     onClick={(e) => handleNavClick(e, link.href)}
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     {link.label}
@@ -188,7 +188,7 @@ export default function Navbar({ onOpenRegister }) {
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60"
               >
                 <span>Chat directly on WhatsApp</span>
                 <ExternalLink className="w-3.5 h-3.5" />

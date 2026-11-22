@@ -7,7 +7,7 @@ export default function Experience() {
   const [activeTab, setActiveTab] = useState(experiences[0].id);
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-slate-100/50 dark:bg-slate-900/30">
+    <section id="experience" className="py-24 relative overflow-hidden bg-cloud-subtle transition-colors duration-300">
       {/* Decorative background blurs */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-500/10 dark:bg-pink-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
@@ -58,13 +58,13 @@ export default function Experience() {
                 className={`relative px-5 py-3 rounded-2xl text-sm sm:text-base font-bold transition-all duration-300 flex items-center gap-3 cursor-pointer ${
                   isActive
                     ? 'text-white bg-gradient-to-r from-purple-600 to-pink-600 shadow-xl shadow-purple-600/25 scale-[1.02]'
-                    : 'text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    : 'text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm'
                 }`}
               >
                 {exp.logo ? (
                   <img src={exp.logo} alt={exp.company} className="w-6 h-6 object-contain rounded bg-white p-0.5" />
                 ) : (
-                  <Building className="w-5 h-5 text-indigo-400" />
+                  <Building className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
                 )}
                 <span>{exp.company}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
@@ -85,7 +85,7 @@ export default function Experience() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="glass-card rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-700/80 relative overflow-hidden"
+              className="glass-card rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 relative overflow-hidden"
             >
               {/* Subtle accent highlight */}
               <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-purple-500/10 to-pink-500/10 rounded-bl-full pointer-events-none" />
@@ -129,13 +129,13 @@ export default function Experience() {
                     </span>
                   </div>
 
-                  <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
                     {exp.description}
                   </p>
 
                   {/* Skills tags */}
                   <div>
-                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
                       Core Technologies & Focus Areas
                     </h5>
                     <div className="flex flex-wrap gap-2">
@@ -152,7 +152,7 @@ export default function Experience() {
                 </div>
 
                 {/* Key Accomplishments & Metrics */}
-                <div className="lg:col-span-7 bg-slate-50/70 dark:bg-slate-800/40 rounded-2xl p-6 sm:p-8 border border-slate-200/60 dark:border-slate-700/60">
+                <div className="lg:col-span-7 bg-slate-50/90 dark:bg-slate-800/50 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700/70 shadow-sm">
                   <h4 className="font-heading font-bold text-lg text-slate-900 dark:text-white mb-5 flex items-center gap-2">
                     <Award className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                     Key Milestones & Architectural Impact
@@ -180,7 +180,7 @@ export default function Experience() {
                   {exp.id === 'cto-apt-tech' && (
                     <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center text-purple-600 dark:text-purple-300">
+                        <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center text-purple-700 dark:text-purple-300">
                           <GraduationCap className="w-5 h-5" />
                         </div>
                         <div>

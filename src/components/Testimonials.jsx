@@ -5,7 +5,7 @@ import { testimonialsData, partnerCompanies } from '../data/testimonialsData';
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden bg-slate-100/50 dark:bg-slate-900/30">
+    <section id="testimonials" className="py-24 relative overflow-hidden bg-cloud-subtle transition-colors duration-300">
       
       {/* Decorative ambient background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[140px] pointer-events-none -z-10" />
@@ -54,7 +54,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08 }}
-              className="glass-card rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between hover:-translate-y-1.5 transition-all shadow-xl group"
+              className="glass-card rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:-translate-y-1.5 transition-all shadow-sm hover:shadow-xl group"
             >
               <div>
                 {/* Rating & Quote Icon */}
@@ -84,7 +84,7 @@ export default function Testimonials() {
                   <h4 className="font-heading font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
                     {item.name}
                   </h4>
-                  <p className="text-xs text-purple-600 dark:text-purple-400 font-semibold line-clamp-1">
+                  <p className="text-xs text-purple-700 dark:text-purple-400 font-semibold line-clamp-1">
                     {item.role}
                   </p>
                   <span className="inline-block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -97,7 +97,7 @@ export default function Testimonials() {
         </div>
 
         {/* Partner Recruiters Marquee */}
-        <div className="rounded-3xl p-6 sm:p-8 glass-panel border border-slate-200/80 dark:border-slate-800 text-center">
+        <div className="rounded-3xl p-6 sm:p-8 glass-panel border border-slate-200 dark:border-slate-800 text-center shadow-sm">
           <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
             Where Rehan Sir's Students Get Placed
           </div>
@@ -106,7 +106,7 @@ export default function Testimonials() {
             {partnerCompanies.map((company) => (
               <span
                 key={company}
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80 shadow-sm hover:border-purple-500/50 hover:text-purple-600 dark:hover:text-purple-400 transition-all cursor-default"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-purple-500/50 hover:text-purple-700 dark:hover:text-purple-400 transition-all cursor-default"
               >
                 {company}
               </span>

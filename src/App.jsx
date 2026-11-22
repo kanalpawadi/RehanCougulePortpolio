@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-purple-500 selection:text-white">
+      <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#0c0e14] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-purple-500 selection:text-white overflow-x-hidden">
         
         {/* Navigation Bar */}
         <Navbar onOpenRegister={() => handleOpenRegister()} />

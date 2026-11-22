@@ -10,10 +10,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/80 backdrop-blur-xl relative overflow-hidden py-14">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0c0e14] relative overflow-hidden py-14 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-200 dark:border-slate-800">
           
           {/* Brand & Summary */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
@@ -27,7 +27,7 @@ export default function Footer() {
                 {personalInfo.name}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">
               Chief Technology Officer at Apt-Tech Solutions & Enterprise Technical Consultant. Empowering 7,000+ students and architecting cloud microservices.
             </p>
           </div>
@@ -38,7 +38,7 @@ export default function Footer() {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors"
+              className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors shadow-sm cursor-pointer"
               aria-label="LinkedIn Profile"
             >
               <LinkedinIcon className="w-5 h-5" />
@@ -46,7 +46,7 @@ export default function Footer() {
 
             <a
               href={`mailto:${personalInfo.email}`}
-              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/50 transition-colors"
+              className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/50 transition-colors shadow-sm cursor-pointer"
               aria-label="Email"
             >
               <Mail className="w-5 h-5" />
@@ -56,7 +56,7 @@ export default function Footer() {
               href={personalInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors"
+              className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 transition-colors shadow-sm cursor-pointer"
               aria-label="WhatsApp"
             >
               <Phone className="w-5 h-5" />
@@ -67,7 +67,7 @@ export default function Footer() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={scrollToTop}
-              className="p-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30 hover:shadow-lg transition-all ml-2"
+              className="p-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-md shadow-purple-600/30 hover:shadow-lg transition-all ml-2 cursor-pointer"
               title="Back to Top"
             >
               <ArrowUp className="w-5 h-5" />
@@ -82,7 +82,7 @@ export default function Footer() {
           <p className="flex items-center gap-1.5">
             <span>Official Portfolio</span>
             <span>•</span>
-            <span className="text-purple-600 dark:text-purple-400 font-semibold">Apt-Tech Solutions & Enterprise Consulting</span>
+            <span className="text-purple-700 dark:text-purple-400 font-bold">Apt-Tech Solutions & Enterprise Consulting</span>
           </p>
         </div>
 

@@ -51,11 +51,11 @@ function Counter({ value, suffix = '', duration = 2 }) {
 
 export default function Hero({ onOpenRegister }) {
   return (
-    <section id="about" className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-glow-mesh">
-      {/* Background ambient decorative blurs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-pink-500/10 dark:bg-pink-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-cyan-500/10 dark:bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
+    <section id="about" className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-cloud-mesh transition-colors duration-300">
+      {/* Background ambient atmospheric cloud blurs */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-pink-500/10 dark:bg-pink-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-[500px] h-[500px] bg-cyan-500/10 dark:bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -87,16 +87,16 @@ export default function Hero({ onOpenRegister }) {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-500/10 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 text-xs sm:text-sm font-bold">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 text-xs sm:text-sm font-bold">
                 <img
                   src={personalInfo.aptTechLogo}
                   alt="Apt-Tech"
-                  className="w-4 h-4 object-contain rounded"
+                  className="w-4 h-4 object-contain rounded bg-white p-0.5"
                 />
                 <span>Chief Technology Officer @ Apt-Tech Solutions</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 text-xs sm:text-sm font-bold">
-                <Briefcase className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 text-xs sm:text-sm font-bold">
+                <Briefcase className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>Enterprise Technical Consultant (Leading MNC)</span>
               </div>
             </motion.div>
@@ -117,7 +117,7 @@ export default function Hero({ onOpenRegister }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-8"
+              className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed mb-8"
             >
               Bridging the gap between tier-1 MNC enterprise consulting and high-impact technical education. Transforming aspiring computer engineers into placement-ready developers through deep mastery of <strong className="font-semibold text-slate-900 dark:text-white">Java, Spring Boot, Microservices, and System Design</strong>.
             </motion.p>
@@ -140,7 +140,7 @@ export default function Hero({ onOpenRegister }) {
 
               <a
                 href="#experience"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-bold text-slate-800 dark:text-slate-100 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
               >
                 <span>Dual Career Journey</span>
               </a>
@@ -149,7 +149,7 @@ export default function Hero({ onOpenRegister }) {
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800/80 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800/80 transition-all"
                 title="Direct WhatsApp Chat"
               >
                 <PhoneCall className="w-4 h-4" />
@@ -189,7 +189,7 @@ export default function Hero({ onOpenRegister }) {
               className="relative w-72 sm:w-80 md:w-96"
             >
               {/* Outer decorative glowing ring */}
-              <div className="absolute inset-0 -m-3 rounded-[38px] bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-600 opacity-60 blur-xl animate-pulse pointer-events-none" />
+              <div className="absolute inset-0 -m-3 rounded-[38px] bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-600 opacity-50 blur-xl animate-pulse pointer-events-none" />
 
               {/* Main Photo Card */}
               <div className="relative rounded-[32px] overflow-hidden p-1.5 bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 shadow-2xl">
@@ -226,9 +226,9 @@ export default function Hero({ onOpenRegister }) {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-6 -left-6 sm:-left-10 px-3.5 py-2 rounded-2xl glass-panel shadow-xl flex items-center gap-2.5 z-20 border border-white/60 dark:border-slate-700/80"
+                className="absolute -top-6 -left-6 sm:-left-10 px-3.5 py-2 rounded-2xl glass-panel shadow-xl flex items-center gap-2.5 z-20 border border-slate-200/80 dark:border-slate-700/80"
               >
-                <div className="p-2 rounded-xl bg-purple-500/20 text-purple-600 dark:text-purple-400">
+                <div className="p-2 rounded-xl bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400">
                   <Cpu className="w-5 h-5" />
                 </div>
                 <div>
@@ -241,9 +241,9 @@ export default function Hero({ onOpenRegister }) {
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-6 -right-4 sm:-right-8 px-4 py-2.5 rounded-2xl glass-panel shadow-xl flex items-center gap-3 z-20 border border-white/60 dark:border-slate-700/80"
+                className="absolute -bottom-6 -right-4 sm:-right-8 px-4 py-2.5 rounded-2xl glass-panel shadow-xl flex items-center gap-3 z-20 border border-slate-200/80 dark:border-slate-700/80"
               >
-                <div className="p-2 rounded-xl bg-pink-500/20 text-pink-600 dark:text-pink-400">
+                <div className="p-2 rounded-xl bg-pink-100 dark:bg-pink-500/20 text-pink-700 dark:text-pink-400">
                   <Trophy className="w-5 h-5" />
                 </div>
                 <div>
@@ -256,9 +256,9 @@ export default function Hero({ onOpenRegister }) {
               <motion.div
                 animate={{ x: [0, 6, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="hidden sm:flex absolute top-1/2 -right-12 px-3 py-2 rounded-xl glass-panel shadow-lg items-center gap-2 z-20 border border-white/60 dark:border-slate-700/80"
+                className="hidden sm:flex absolute top-1/2 -right-12 px-3 py-2 rounded-xl glass-panel shadow-lg items-center gap-2 z-20 border border-slate-200/80 dark:border-slate-700/80"
               >
-                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></div>
+                <div className="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></div>
                 <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
                   32+ Colleges Nationwide
                 </span>
@@ -287,10 +287,10 @@ export default function Hero({ onOpenRegister }) {
               
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-2">
-                  {idx === 0 && <Users className="w-5 h-5 text-purple-500" />}
-                  {idx === 1 && <Briefcase className="w-5 h-5 text-pink-500" />}
-                  {idx === 2 && <Building2 className="w-5 h-5 text-blue-500" />}
-                  {idx === 3 && <Trophy className="w-5 h-5 text-emerald-500" />}
+                  {idx === 0 && <Users className="w-5 h-5 text-purple-600 dark:text-purple-400" />}
+                  {idx === 1 && <Briefcase className="w-5 h-5 text-pink-600 dark:text-pink-400" />}
+                  {idx === 2 && <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />}
+                  {idx === 3 && <Trophy className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {stat.title}
                   </span>
