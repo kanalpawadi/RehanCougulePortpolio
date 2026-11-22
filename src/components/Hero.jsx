@@ -1,0 +1,316 @@
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Sparkles, 
+  ArrowRight, 
+  BookOpen, 
+  Calendar, 
+  Briefcase, 
+  Users, 
+  Building2, 
+  Trophy, 
+  CheckCircle2, 
+  ExternalLink,
+  PhoneCall,
+  Terminal,
+  Cpu,
+  Layers,
+  Flame
+} from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
+
+// Animated Counter component
+function Counter({ value, suffix = '', duration = 2 }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const end = parseInt(value, 10);
+    if (isNaN(end)) return;
+    const totalFrames = Math.round(duration * 60);
+    let frame = 0;
+
+    const timer = setInterval(() => {
+      frame++;
+      const progress = frame / totalFrames;
+      // Ease out quartic
+      const current = Math.round(end * (1 - Math.pow(1 - progress, 4)));
+      setCount(current);
+
+      if (frame >= totalFrames) {
+        clearInterval(timer);
+        setCount(end);
+      }
+    }, 1000 / 60);
+
+    return () => clearInterval(timer);
+  }, [value, duration]);
+
+  return <span>{count.toLocaleString()}{suffix}</span>;
+}
+
+export default function Hero({ onOpenRegister }) {
+  return (
+    <section id="about" className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-glow-mesh">
+      {/* Background ambient decorative blurs */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-pink-500/10 dark:bg-pink-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-cyan-500/10 dark:bg-cyan-600/10 rounded-full blur-[130px] pointer-events-none -z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          {/* Left Column: Headlines & Call to Actions */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            
+            {/* Live Status Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-panel text-slate-800 dark:text-slate-200 mb-6 shadow-sm"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span>Available for Corporate Consulting & Campus Bootcamps</span>
+              <span className="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 text-[11px] font-bold">
+                2025-26 Cohorts
+              </span>
+            </motion.div>
+
+            {/* Dual Role Badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-5"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-purple-500/10 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/60 text-xs sm:text-sm font-bold">
+                <img
+                  src={personalInfo.aptTechLogo}
+                  alt="Apt-Tech"
+                  className="w-4 h-4 object-contain rounded"
+                />
+                <span>Chief Technology Officer @ Apt-Tech Solutions</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/60 text-xs sm:text-sm font-bold">
+                <Briefcase className="w-3.5 h-3.5" />
+                <span>Enterprise Technical Consultant (Leading MNC)</span>
+              </div>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-6 text-slate-900 dark:text-white"
+            >
+              Architecting <span className="text-gradient-purple-pink">Scalable Microservices</span> & Mentoring{' '}
+              <span className="text-gradient-cyan-blue">7,000+ Engineers</span>
+            </motion.h1>
+
+            {/* Bio Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-8"
+            >
+              Bridging the gap between tier-1 MNC enterprise consulting and high-impact technical education. Transforming aspiring computer engineers into placement-ready developers through deep mastery of <strong className="font-semibold text-slate-900 dark:text-white">Java, Spring Boot, Microservices, and System Design</strong>.
+            </motion.p>
+
+            {/* Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10 w-full sm:w-auto"
+            >
+              <button
+                onClick={onOpenRegister}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-2xl hover:shadow-purple-600/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              >
+                <BookOpen className="w-5 h-5" />
+                <span>Explore Industry Courses</span>
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </button>
+
+              <a
+                href="#experience"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-base font-bold text-slate-800 dark:text-slate-100 bg-white/80 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <span>Dual Career Journey</span>
+              </a>
+
+              <a
+                href={personalInfo.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800/80 transition-all"
+                title="Direct WhatsApp Chat"
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>Quick WhatsApp</span>
+              </a>
+            </motion.div>
+
+            {/* Fast Highlights Badges */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-slate-600 dark:text-slate-400 font-medium"
+            >
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <span>85% Placement Success</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-purple-500" />
+                <span>32+ University Partnerships</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-pink-500" />
+                <span>MNC Enterprise Consultant</span>
+              </div>
+            </motion.div>
+
+          </div>
+
+          {/* Right Column: Visual Centerpiece & Photo with Tech Orbit */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="relative w-72 sm:w-80 md:w-96"
+            >
+              {/* Outer decorative glowing ring */}
+              <div className="absolute inset-0 -m-3 rounded-[38px] bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-600 opacity-60 blur-xl animate-pulse pointer-events-none" />
+
+              {/* Main Photo Card */}
+              <div className="relative rounded-[32px] overflow-hidden p-1.5 bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 shadow-2xl">
+                <div className="relative w-full h-[380px] sm:h-[440px] rounded-[28px] overflow-hidden bg-slate-900">
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover object-top filter contrast-[1.03] brightness-[1.02]"
+                    loading="eager"
+                  />
+                  {/* Subtle bottom gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
+
+                  {/* Photo bottom badge info */}
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl glass-panel border border-white/20 dark:border-slate-700/60 shadow-lg">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-heading font-extrabold text-slate-900 dark:text-white text-base">
+                          {personalInfo.name}
+                        </h3>
+                        <p className="text-xs text-purple-600 dark:text-purple-300 font-semibold">
+                          Known as "Rehan Sir" by 7,000+ Students
+                        </p>
+                      </div>
+                      <span className="p-2 rounded-xl bg-purple-600 text-white shadow-md">
+                        <Flame className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Badge 1: Microservices Architecture (Top Left) */}
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-6 -left-6 sm:-left-10 px-3.5 py-2 rounded-2xl glass-panel shadow-xl flex items-center gap-2.5 z-20 border border-white/60 dark:border-slate-700/80"
+              >
+                <div className="p-2 rounded-xl bg-purple-500/20 text-purple-600 dark:text-purple-400">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Enterprise Tech</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Spring Boot 3 & Microservices</div>
+                </div>
+              </motion.div>
+
+              {/* Floating Badge 2: 7000+ Students (Bottom Right) */}
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute -bottom-6 -right-4 sm:-right-8 px-4 py-2.5 rounded-2xl glass-panel shadow-xl flex items-center gap-3 z-20 border border-white/60 dark:border-slate-700/80"
+              >
+                <div className="p-2 rounded-xl bg-pink-500/20 text-pink-600 dark:text-pink-400">
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Impact Record</div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">7,000+ Engineers Trained</div>
+                </div>
+              </motion.div>
+
+              {/* Floating Badge 3: 32+ Institutes (Right Middle) */}
+              <motion.div
+                animate={{ x: [0, 6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="hidden sm:flex absolute top-1/2 -right-12 px-3 py-2 rounded-xl glass-panel shadow-lg items-center gap-2 z-20 border border-white/60 dark:border-slate-700/80"
+              >
+                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></div>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
+                  32+ Colleges Nationwide
+                </span>
+              </motion.div>
+
+            </motion.div>
+          </div>
+
+        </div>
+
+        {/* Stats Section with Animated Counters */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+        >
+          {personalInfo.stats.map((stat, idx) => (
+            <motion.div
+              key={stat.title}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="p-6 rounded-3xl glass-card relative overflow-hidden group transition-all"
+            >
+              <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${stat.color} opacity-10 rounded-bl-full group-hover:scale-125 transition-transform duration-300`} />
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-2">
+                  {idx === 0 && <Users className="w-5 h-5 text-purple-500" />}
+                  {idx === 1 && <Briefcase className="w-5 h-5 text-pink-500" />}
+                  {idx === 2 && <Building2 className="w-5 h-5 text-blue-500" />}
+                  {idx === 3 && <Trophy className="w-5 h-5 text-emerald-500" />}
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {stat.title}
+                  </span>
+                </div>
+
+                <div className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white">
+                  <Counter value={stat.numericValue} suffix={stat.suffix} />
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  {idx === 0 && "Across India through bootcamps"}
+                  {idx === 1 && "Enterprise & Tech Training"}
+                  {idx === 2 && "Academic MOU Partnerships"}
+                  {idx === 3 && "Tier-1 Software MNC offers"}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+      </div>
+    </section>
+  );
+}
