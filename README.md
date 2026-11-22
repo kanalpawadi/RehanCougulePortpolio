@@ -1,16 +1,86 @@
-# React + Vite
+# Rehan R. Chougale — Official Executive Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An ultra-modern, high-performance portfolio engineered with **React 19, Tailwind CSS v4, Framer Motion, and Lucide Icons**. Showcases dual expertise in **Enterprise Microservices Consulting** at India's leading software MNC and **Technical Training Leadership** as CTO at **Apt-Tech Solutions** (mentoring 7,000+ engineers across 32+ partner universities).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 Key Features & Improvements Over Previous Version
 
-## React Compiler
+1. **Dual Theme Architecture (Dark / Light)**:
+   - **Dark Mode (Default)**: Deep obsidian `#070b14` canvas with vibrant ambient mesh glows in Electric Purple (`#8B5CF6`), Neon Pink (`#EC4899`), and Cyber Cyan (`#06B6D4`).
+   - **Light Mode**: Ultra-crisp executive styling with subtle frosted elevations, high contrast typography, and clean slate surfaces.
+   - Smooth transition persisted via `localStorage`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. **Fluid Framer Motion Animations**:
+   - Interactive animated metrics counters (7,000+ Students, 32+ Partner Institutes, 4+ Years Experience, 85% Placement Success).
+   - Dynamic profile centerpiece with glowing orbital gradient borders and floating technology chips.
+   - Animated skill mastery meters that smoothly charge up on viewport entry.
+   - Dual-row infinite marquee carousel for genuine seminar and auditorium photos across 32+ partner engineering campuses.
+   - Smooth layout transitions, modal entrance springs, and button magnetic interactions.
 
-## Expanding the Oxlint configuration
+3. **High-Impact Sections**:
+   - **Hero Section**: Live availability radar badge ("Available for Corporate Consulting & Campus Bootcamps"), dual-role tags, punchy headlines, quick WhatsApp link, and profile centerpiece.
+   - **Dual Career Journey (Experience)**: Interactive toggle comparing **Apt-Tech Solutions (CTO & Lead Trainer)** and **Leading Software MNC (Technical Consultant)** with verifiable enterprise milestones.
+   - **Technical Mastery (Skills)**: Tabbed filterable matrix covering Languages & Backend, Cloud & Microservices, Databases & In-Memory, and QA/Engineering Tools, with real-time keyword search.
+   - **Flagship Case Studies (Projects)**: Real-world architectures (Core Banking Microservices Engine, Apt-Tech NextGen Learning Platform, Cloud-Native Telemedicine API, Distributed High-Throughput E-Commerce Backend) with detailed architecture modals.
+   - **Industry Masterclasses & Placement Bootcamps (Courses)**: Comprehensive course catalog with syllabus preview, fee breakdown, ratings, and an **Interactive Registration Modal** with instant confetti celebration (`canvas-confetti`) and WhatsApp confirmation.
+   - **Training In Action (Gallery)**: Interactive lightbox featuring real campus training photos from universities and colleges across India.
+   - **Education & Certifications**: Shivaji University B.Tech (85.5% Distinction), HSC (93.6%), SSC (91.4%) + AWS, Azure AZ-900, Capgemini Full-Stack, and Java Enterprise credentials.
+   - **Student & Partner Testimonials**: Endorsements from placed engineers at Capgemini, TCS Digital, Infosys, Cognizant, Wipro, and institutional heads.
+   - **Interactive Contact & Consultation Booking**: Direct copy buttons for email (`rehanchougle2000@gmail.com`) and phone (`+91 7588171372`), plus interactive inquiry form.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+4. **Modern Typography & Styling**:
+   - Primary Headings: **Outfit** & **Syne** (geometric, stylish, high-tech modern).
+   - Body & Code: **Plus Jakarta Sans** & **JetBrains Mono**.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or v20+)
+- npm or pnpm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd rehan_sir_portpolio
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+### Production Build
+
+```bash
+# Build optimized production bundle
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [React 19](https://react.dev/) + [Vite](https://vite.dev/)
+- **Animation**: [Framer Motion](https://www.framer.com/motion/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Celebration Effects**: [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
+- **Fonts**: Outfit, Plus Jakarta Sans, Syne, JetBrains Mono
+
+---
+
+## 📬 Contact & Engagements
+
+- **Email**: `rehanchougle2000@gmail.com`
+- **Phone / WhatsApp**: `+91 7588171372`
+- **LinkedIn**: [linkedin.com/in/rehan-chougale-89634918a](https://www.linkedin.com/in/rehan-chougale-89634918a)
+- **Location**: India (Open for remote consulting & on-site university bootcamps)
