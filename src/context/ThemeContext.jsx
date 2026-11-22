@@ -3,15 +3,16 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
+  // Default to Claude theme ('light')
   const [theme, setTheme] = useState(() => {
     try {
-      const savedTheme = localStorage.getItem('rehan_portfolio_theme');
+      const savedTheme = localStorage.getItem('rehan_portfolio_theme_v2');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         return savedTheme;
       }
-      return 'dark';
+      return 'light'; // Default: Claude Warm Theme
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -29,7 +30,7 @@ export function ThemeProvider({ children }) {
       root.style.colorScheme = 'light';
     }
     try {
-      localStorage.setItem('rehan_portfolio_theme', theme);
+      localStorage.setItem('rehan_portfolio_theme_v2', theme);
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
