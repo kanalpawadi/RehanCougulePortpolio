@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search, User, Briefcase, Cpu, FolderGit2, BookOpen, Map, Images, GraduationCap,
-  MessageSquareQuote, Mail, Sun, Moon, MessageCircle, Copy, Check, CornerDownLeft, Sparkles,
+  Search, User, Briefcase, Cpu, Map, Images, GraduationCap,
+  MessageSquareQuote, Mail, Sun, Moon, MessageCircle, Copy, Check, CornerDownLeft,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { personalInfo } from '../data/portfolioData';
@@ -12,8 +12,6 @@ const SECTIONS = [
   { id: 'about', label: 'About', icon: User },
   { id: 'experience', label: 'Experience', icon: Briefcase },
   { id: 'skills', label: 'Skills', icon: Cpu },
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'courses', label: 'Courses', icon: BookOpen },
   { id: 'roadmap', label: 'Learning Roadmap', icon: Map },
   { id: 'gallery', label: 'Gallery', icon: Images },
   { id: 'education', label: 'Education & Certifications', icon: GraduationCap },
@@ -22,7 +20,7 @@ const SECTIONS = [
 ];
 
 // Ctrl/Cmd+K quick navigation and actions. Opens from the keyboard or an 'open-command-palette' window event.
-export default function CommandPalette({ onOpenRegister }) {
+export default function CommandPalette() {
   const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -71,7 +69,6 @@ export default function CommandPalette({ onOpenRegister }) {
     const go = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     const all = [
       ...SECTIONS.map((s) => ({ group: 'Jump to', label: s.label, icon: s.icon, run: go(s.id) })),
-      { group: 'Actions', label: 'Enroll in a bootcamp', icon: Sparkles, run: () => onOpenRegister() },
       {
         group: 'Actions',
         label: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
@@ -97,7 +94,7 @@ export default function CommandPalette({ onOpenRegister }) {
     ];
     const q = query.trim().toLowerCase();
     return q ? all.filter((i) => i.label.toLowerCase().includes(q) || i.group.toLowerCase().includes(q)) : all;
-  }, [query, theme, toggleTheme, onOpenRegister, copied]);
+  }, [query, theme, toggleTheme, copied]);
 
   const current = Math.min(active, Math.max(0, items.length - 1));
 

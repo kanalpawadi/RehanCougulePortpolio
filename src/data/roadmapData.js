@@ -1,5 +1,4 @@
 // Java Full Stack learning path shown in the Roadmap section.
-// courseId links a stage to the matching bootcamp in coursesData.js.
 export const roadmapStages = [
   {
     id: 'core-java',
@@ -9,7 +8,6 @@ export const roadmapStages = [
     color: 'from-orange-500 to-amber-500',
     summary: 'Build an unshakeable base: how Java really works under the hood and how to model problems with objects.',
     topics: ['JVM, JDK & JRE internals', 'OOP pillars & SOLID', 'Collections Framework', 'Exception handling', 'Streams & Lambdas', 'Multithreading basics'],
-    courseId: 'course-java-fullstack',
   },
   {
     id: 'dsa',
@@ -19,7 +17,6 @@ export const roadmapStages = [
     color: 'from-pink-500 to-rose-500',
     summary: 'Crack coding rounds with pattern-based problem solving instead of memorising answers.',
     topics: ['Big-O analysis', 'Arrays, Two Pointers & Sliding Window', 'Linked Lists, Stacks & Queues', 'Trees, BST & Heaps', 'Graphs: BFS / DFS', 'Dynamic Programming'],
-    courseId: 'course-dsa-placement',
   },
   {
     id: 'sql',
@@ -29,7 +26,6 @@ export const roadmapStages = [
     color: 'from-sky-500 to-blue-600',
     summary: 'Design schemas that scale and write queries that interviewers and production systems love.',
     topics: ['Normalization', 'Joins & subqueries', 'Indexing & query plans', 'Transactions & ACID', 'PostgreSQL / MySQL'],
-    courseId: 'course-java-fullstack',
   },
   {
     id: 'spring-boot',
@@ -39,7 +35,6 @@ export const roadmapStages = [
     color: 'from-emerald-500 to-green-600',
     summary: 'Ship production-grade backends with the framework used by most Indian MNC projects.',
     topics: ['Dependency Injection & IoC', 'Spring MVC & REST design', 'Spring Data JPA / Hibernate', 'Validation & error handling', 'Spring Security 6 + JWT', 'Testing with JUnit & Mockito'],
-    courseId: 'course-java-fullstack',
   },
   {
     id: 'frontend',
@@ -49,7 +44,6 @@ export const roadmapStages = [
     color: 'from-cyan-400 to-teal-500',
     summary: 'Become truly full stack by building modern, responsive UIs that talk to your APIs.',
     topics: ['Modern JavaScript (ES6+)', 'React hooks & components', 'Routing & state management', 'API integration with Axios', 'Tailwind CSS'],
-    courseId: 'course-java-fullstack',
   },
   {
     id: 'microservices',
@@ -59,7 +53,6 @@ export const roadmapStages = [
     color: 'from-purple-500 to-indigo-600',
     summary: 'Think like an enterprise architect: distributed systems, messaging and cloud deployment.',
     topics: ['Service decomposition & DDD', 'Spring Cloud Gateway & Eureka', 'Resilience4j patterns', 'Kafka event streaming', 'Docker & AWS deployment', 'Observability'],
-    courseId: 'course-microservices-cloud',
   },
   {
     id: 'system-design',
@@ -69,7 +62,6 @@ export const roadmapStages = [
     color: 'from-indigo-500 to-violet-600',
     summary: 'Answer the high-level design questions that separate good candidates from great ones.',
     topics: ['Scalability & load balancing', 'Caching with Redis', 'Database sharding & replication', 'CAP theorem', 'Designing real-world systems'],
-    courseId: 'course-microservices-cloud',
   },
   {
     id: 'placement',
@@ -79,6 +71,5 @@ export const roadmapStages = [
     color: 'from-fuchsia-500 to-pink-600',
     summary: 'Turn skills into offers with interview drills, a strong resume and real project stories.',
     topics: ['Resume & LinkedIn polish', 'Mock technical interviews', 'HR & behavioural rounds', 'Aptitude practice', 'Portfolio projects review'],
-    courseId: 'course-dsa-placement',
   },
 ];

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Search, GraduationCap, ArrowRight, ExternalLink } from 'lucide-react';
+import { Menu, X, Search, MessageSquare, ArrowRight, ExternalLink } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { personalInfo } from '../data/portfolioData';
 
@@ -8,8 +8,6 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Courses', href: '#courses' },
   { label: 'Roadmap', href: '#roadmap' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Education', href: '#education' },
@@ -17,7 +15,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onOpenRegister }) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
@@ -131,11 +129,11 @@ export default function Navbar({ onOpenRegister }) {
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => onOpenRegister()}
+              onClick={(e) => handleNavClick(e, '#contact')}
               className="relative inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-purple-700 hover:from-purple-500 hover:to-pink-500 shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/40 transition-all duration-300 cursor-pointer"
             >
-              <GraduationCap className="w-4 h-4" />
-              <span>Enroll</span>
+              <MessageSquare className="w-4 h-4" />
+              <span>Let's Talk</span>
             </motion.button>
           </div>
 
@@ -188,12 +186,12 @@ export default function Navbar({ onOpenRegister }) {
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenRegister();
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg shadow-purple-600/30"
               >
-                <GraduationCap className="w-4 h-4" />
-                <span>Enroll in Flagship Bootcamp</span>
+                <MessageSquare className="w-4 h-4" />
+                <span>Let's Talk</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
 

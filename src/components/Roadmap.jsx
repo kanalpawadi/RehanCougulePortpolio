@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Map, Check, ChevronDown, Clock, ArrowRight, RotateCcw, Trophy } from 'lucide-react';
+import { Map, Check, ChevronDown, Clock, RotateCcw, Trophy } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { roadmapStages } from '../data/roadmapData';
 
@@ -16,7 +16,7 @@ function loadProgress() {
 }
 
 // Interactive Java Full Stack learning path. Visitors can tick topics; progress persists in localStorage.
-export default function Roadmap({ onSelectCourse }) {
+export default function Roadmap() {
   const [openId, setOpenId] = useState(roadmapStages[0].id);
   const [done, setDone] = useState(loadProgress);
 
@@ -203,14 +203,6 @@ export default function Roadmap({ onSelectCourse }) {
                               );
                             })}
                           </div>
-                          {onSelectCourse && (
-                            <button
-                              onClick={() => onSelectCourse(stage.courseId)}
-                              className="inline-flex items-center gap-1.5 text-sm font-bold text-purple-700 dark:text-purple-300 hover:gap-2.5 transition-all cursor-pointer"
-                            >
-                              Learn this with Rehan Sir <ArrowRight className="w-4 h-4" />
-                            </button>
-                          )}
                         </div>
                       </motion.div>
                     )}

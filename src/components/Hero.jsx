@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { 
   Sparkles, 
   ArrowRight, 
-  BookOpen, 
   Briefcase, 
   Users, 
   Building2, 
@@ -12,7 +11,7 @@ import {
   PhoneCall, 
   Cpu, 
   Flame,
-  GraduationCap
+  Mail
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -86,7 +85,7 @@ function RotatingRole() {
   );
 }
 
-export default function Hero({ onOpenRegister }) {
+export default function Hero() {
   const handleScrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -208,22 +207,12 @@ export default function Hero({ onOpenRegister }) {
               <motion.button
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
-                onClick={() => onOpenRegister()}
+                onClick={() => handleScrollTo('contact')}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-2xl hover:shadow-purple-600/40 transition-all duration-200 cursor-pointer"
               >
-                <GraduationCap className="w-5 h-5 flex-shrink-0" />
-                <span>Enroll in Flagship Bootcamp</span>
+                <Mail className="w-5 h-5 flex-shrink-0" />
+                <span>Get in Touch</span>
                 <ArrowRight className="w-4 h-4 ml-1 flex-shrink-0" />
-              </motion.button>
-
-              <motion.button
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => handleScrollTo('courses')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                <span>Explore All Courses</span>
               </motion.button>
 
               <motion.button

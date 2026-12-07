@@ -22,8 +22,6 @@ An ultra-modern, high-performance portfolio engineered with **React 19, Tailwind
    - **Hero Section**: Live availability radar badge ("Available for Corporate Consulting & Campus Bootcamps"), dual-role tags, punchy headlines, quick WhatsApp link, and profile centerpiece.
    - **Dual Career Journey (Experience)**: Interactive toggle comparing **Apt-Tech Solutions (CTO & Lead Trainer)** and **Leading Software MNC (Technical Consultant)** with verifiable enterprise milestones.
    - **Technical Mastery (Skills)**: Tabbed filterable matrix covering Languages & Backend, Cloud & Microservices, Databases & In-Memory, and QA/Engineering Tools, with real-time keyword search.
-   - **Flagship Case Studies (Projects)**: Real-world architectures (Core Banking Microservices Engine, Apt-Tech NextGen Learning Platform, Cloud-Native Telemedicine API, Distributed High-Throughput E-Commerce Backend) with detailed architecture modals.
-   - **Industry Masterclasses & Placement Bootcamps (Courses)**: Comprehensive course catalog with syllabus preview, fee breakdown, ratings, and an **Interactive Registration Modal** with instant confetti celebration (`canvas-confetti`) and WhatsApp confirmation.
    - **Training In Action (Gallery)**: Interactive lightbox featuring real campus training photos from universities and colleges across India.
    - **Education & Certifications**: Shivaji University B.Tech (85.5% Distinction), HSC (93.6%), SSC (91.4%) + AWS, Azure AZ-900, Capgemini Full-Stack, and Java Enterprise credentials.
    - **Student & Partner Testimonials**: Endorsements from placed engineers at Capgemini, TCS Digital, Infosys, Cognizant, Wipro, and institutional heads.
@@ -64,6 +62,38 @@ npm run build
 # Preview production build locally
 npm run preview
 ```
+
+### Deploy to Cloudflare Pages
+
+The project is ready for Cloudflare Pages (`wrangler.toml`, `public/_headers`, `.node-version`).
+
+**Option A: connect the Git repository (auto-deploys on every push)**
+
+1. Push this repository to GitHub or GitLab.
+2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
+3. Use these build settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Vite (or None) |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | *(leave empty)* |
+| Environment variable | `NODE_VERSION` = `22` *(optional, `.node-version` already sets it)* |
+
+4. Click **Save and Deploy**. The site goes live at `https://<project-name>.pages.dev`; add a custom domain under **Custom domains** if needed.
+
+**Option B: deploy from this computer with Wrangler**
+
+```bash
+# One-time: sign in to your Cloudflare account in the browser
+npx wrangler login
+
+# Build and upload dist/ to Cloudflare Pages
+npm run deploy
+```
+
+The first run creates the `rehan-chougale-portfolio` Pages project (name set in `wrangler.toml`).
 
 ---
 
