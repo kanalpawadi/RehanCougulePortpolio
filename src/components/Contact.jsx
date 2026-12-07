@@ -12,6 +12,7 @@ import {
   Sparkles,
   ArrowRight
 } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { personalInfo } from '../data/portfolioData';
 import { LinkedinIcon } from './Icons';
 
@@ -34,6 +35,15 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setFormSubmitted(true);
+    try {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    } catch (err) {
+      console.log('Confetti trigger:', err);
+    }
   };
 
   return (
@@ -87,30 +97,34 @@ export default function Contact() {
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-shadow"
+              whileHover={{ scale: 1.02 }}
+              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-all"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 flex items-center justify-center flex-shrink-0">
                   <Mail className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Direct Email</div>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
+                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors truncate block"
                   >
                     {personalInfo.email}
                   </a>
                 </div>
               </div>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={() => handleCopy(personalInfo.email, 'email')}
-                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
-                title="Copy Email"
+                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer flex-shrink-0 ml-2"
+                title="Copy Email to Clipboard"
+                aria-label="Copy Email"
               >
                 {copiedType === 'email' ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-              </button>
+              </motion.button>
             </motion.div>
 
             {/* Phone & WhatsApp Card */}
@@ -119,42 +133,49 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-shadow"
+              whileHover={{ scale: 1.02 }}
+              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-all"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 flex items-center justify-center flex-shrink-0">
                   <Phone className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Call / WhatsApp</div>
                   <a
                     href={personalInfo.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors truncate block"
                   >
                     {personalInfo.phoneFormatted}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
+              <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => handleCopy(personalInfo.phone, 'phone')}
                   className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
-                  title="Copy Phone"
+                  title="Copy Phone to Clipboard"
+                  aria-label="Copy Phone"
                 >
                   {copiedType === 'phone' ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-                </button>
-                <a
+                </motion.button>
+                <motion.a
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   href={personalInfo.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-md"
-                  title="Open in WhatsApp"
+                  className="p-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition-colors shadow-md cursor-pointer"
+                  title="Open WhatsApp Chat"
+                  aria-label="Open WhatsApp Chat"
                 >
                   <ExternalLink className="w-4 h-4" />
-                </a>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -164,34 +185,38 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-shadow"
+              whileHover={{ scale: 1.02 }}
+              className="glass-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm hover:shadow-md transition-all"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 flex items-center justify-center">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 flex items-center justify-center flex-shrink-0">
                   <LinkedinIcon className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">LinkedIn Network</div>
                   <a
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate block"
                   >
                     Rehan Chougale
                   </a>
                 </div>
               </div>
 
-              <a
+              <motion.a
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors cursor-pointer"
+                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 transition-colors cursor-pointer flex-shrink-0 ml-2"
                 title="Connect on LinkedIn"
+                aria-label="Connect on LinkedIn"
               >
                 <ExternalLink className="w-4 h-4" />
-              </a>
+              </motion.a>
             </motion.div>
 
             {/* Location Card */}
@@ -234,15 +259,17 @@ export default function Contact() {
                   <p className="text-slate-600 dark:text-slate-300 text-sm max-w-md mx-auto mb-6">
                     Thank you, {formData.name}. Rehan Sir or the Apt-Tech coordinator will get back to you shortly.
                   </p>
-                  <a
+                  <motion.a
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
                     href={personalInfo.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all shadow-lg cursor-pointer"
                   >
                     <span>Instant WhatsApp Chat</span>
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </motion.a>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -315,13 +342,15 @@ export default function Contact() {
                     />
                   </div>
 
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
                     className="w-full py-3.5 px-6 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-2xl transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
                   >
                     <Send className="w-4 h-4" />
                     <span>Send Inquiry Message</span>
-                  </button>
+                  </motion.button>
                 </form>
               )}
             </motion.div>

@@ -11,7 +11,8 @@ import {
   CheckCircle2, 
   PhoneCall, 
   Cpu, 
-  Flame 
+  Flame,
+  GraduationCap
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -45,13 +46,75 @@ function Counter({ value, suffix = '', duration = 2 }) {
   return <span>{count.toLocaleString()}{suffix}</span>;
 }
 
+const ROLES = [
+  'Java Full Stack Trainer',
+  'Spring Boot Microservices Architect',
+  'Placement & Career Mentor',
+  'Cloud & System Design Consultant',
+];
+
+// Typewriter that types and deletes each role in turn
+function RotatingRole() {
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [text, setText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const full = ROLES[roleIdx];
+    let delay = deleting ? 35 : 70;
+    if (!deleting && text === full) delay = 1800;
+    if (deleting && text === '') delay = 300;
+
+    const t = setTimeout(() => {
+      if (!deleting && text === full) {
+        setDeleting(true);
+      } else if (deleting && text === '') {
+        setDeleting(false);
+        setRoleIdx((i) => (i + 1) % ROLES.length);
+      } else {
+        setText(full.slice(0, text.length + (deleting ? -1 : 1)));
+      }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, roleIdx]);
+
+  return (
+    <span className="font-mono font-semibold text-purple-700 dark:text-purple-300" aria-live="polite">
+      {text}
+      <span className="typing-caret" aria-hidden="true" />
+    </span>
+  );
+}
+
 export default function Hero({ onOpenRegister }) {
+  const handleScrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section id="about" className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden bg-cloud-mesh transition-colors duration-300">
-      {/* Background ambient atmospheric cloud blurs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[650px] h-[350px] sm:h-[650px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute top-1/3 right-4 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-pink-500/10 dark:bg-pink-600/10 rounded-full blur-[90px] sm:blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-cyan-500/10 dark:bg-cyan-600/10 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none -z-10" />
+      {/* Background ambient atmospheric cloud blurs with floating micro-motion */}
+      <motion.div 
+        animate={{ scale: [1, 1.08, 1], opacity: [0.15, 0.25, 0.15] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[650px] h-[350px] sm:h-[650px] bg-purple-500/15 dark:bg-purple-600/20 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none -z-10" 
+      />
+      <motion.div 
+        animate={{ scale: [1, 1.12, 1], opacity: [0.12, 0.2, 0.12] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="absolute top-1/3 right-4 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-pink-500/15 dark:bg-pink-600/15 rounded-full blur-[90px] sm:blur-[120px] pointer-events-none -z-10" 
+      />
+      <motion.div 
+        animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.18, 0.1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        className="absolute bottom-10 left-4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-cyan-500/15 dark:bg-cyan-600/15 rounded-full blur-[100px] sm:blur-[130px] pointer-events-none -z-10" 
+      />
+
+      {/* Dot grid texture */}
+      <div className="absolute inset-0 bg-dot-grid pointer-events-none -z-10" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -76,25 +139,31 @@ export default function Hero({ onOpenRegister }) {
               </span>
             </motion.div>
 
-            {/* Dual Role Badges */}
+            {/* Dual Role Badges with subtle bounce */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-5"
             >
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 text-xs sm:text-sm font-bold">
+              <motion.div 
+                whileHover={{ scale: 1.03 }}
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 text-xs sm:text-sm font-bold shadow-sm"
+              >
                 <img
                   src={personalInfo.aptTechLogo}
                   alt="Apt-Tech"
                   className="w-4 h-4 object-contain rounded bg-white p-0.5"
                 />
                 <span>Chief Technology Officer @ Apt-Tech Solutions</span>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 text-xs sm:text-sm font-bold">
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.03 }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 text-xs sm:text-sm font-bold shadow-sm"
+              >
                 <Briefcase className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>Enterprise Technical Consultant (Leading MNC)</span>
-              </div>
+              </motion.div>
             </motion.div>
 
             {/* Main Headline */}
@@ -104,53 +173,81 @@ export default function Hero({ onOpenRegister }) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="font-heading font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-5 sm:mb-6 text-slate-900 dark:text-white"
             >
-              Architecting <span className="text-gradient-purple-pink">Scalable Microservices</span> & Mentoring{' '}
-              <span className="text-gradient-cyan-blue">7,000+ Engineers</span>
+              Architecting <span className="text-gradient-purple-pink text-shimmer">Scalable Microservices</span> & Mentoring{' '}
+              <span className="text-gradient-cyan-blue text-shimmer">7,000+ Engineers</span>
             </motion.h1>
+
+            {/* Rotating role line */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="mb-4 sm:mb-5 min-h-[1.75rem] inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/70 text-xs sm:text-sm shadow-sm"
+            >
+              <span className="text-slate-500 dark:text-slate-400 font-mono">&gt;</span>
+              <RotatingRole />
+            </motion.div>
 
             {/* Bio Subtitle */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed mb-6 sm:mb-8"
+              className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed mb-6 sm:mb-8 font-normal"
             >
               Bridging the gap between tier-1 MNC enterprise consulting and high-impact technical education. Transforming aspiring computer engineers into placement-ready developers through deep mastery of <strong className="font-semibold text-slate-900 dark:text-white">Java, Spring Boot, Microservices, and System Design</strong>.
             </motion.p>
 
-            {/* Action Buttons */}
+            {/* Action Buttons - Fully clickable with micro-interaction feedback */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-10 w-full sm:w-auto"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-10 w-full sm:w-auto [&_span]:whitespace-nowrap"
             >
-              <button
-                onClick={onOpenRegister}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-2xl hover:shadow-purple-600/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+              <motion.button
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                onClick={() => onOpenRegister()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-xl shadow-purple-600/30 hover:shadow-2xl hover:shadow-purple-600/40 transition-all duration-200 cursor-pointer"
               >
-                <BookOpen className="w-5 h-5 flex-shrink-0" />
-                <span>Explore Industry Courses</span>
+                <GraduationCap className="w-5 h-5 flex-shrink-0" />
+                <span>Enroll in Flagship Bootcamp</span>
                 <ArrowRight className="w-4 h-4 ml-1 flex-shrink-0" />
-              </button>
+              </motion.button>
 
-              <a
-                href="#experience"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => handleScrollTo('courses')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-800/90 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 shadow-sm transition-all duration-200 cursor-pointer"
               >
-                <span>Dual Career Journey</span>
-              </a>
+                <BookOpen className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <span>Explore All Courses</span>
+              </motion.button>
 
-              <a
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => handleScrollTo('experience')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
+              >
+                <Briefcase className="w-4 h-4 text-indigo-500" />
+                <span>Career Journey</span>
+              </motion.button>
+
+              <motion.a
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800/80 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800/80 transition-all shadow-sm"
                 title="Direct WhatsApp Chat"
               >
                 <PhoneCall className="w-4 h-4 flex-shrink-0" />
                 <span>Quick WhatsApp</span>
-              </a>
+              </motion.a>
             </motion.div>
 
             {/* Fast Highlights Badges */}
@@ -188,7 +285,11 @@ export default function Hero({ onOpenRegister }) {
               <div className="absolute inset-0 -m-2 sm:-m-3 rounded-[34px] sm:rounded-[38px] bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-600 opacity-50 blur-xl animate-pulse pointer-events-none" />
 
               {/* Main Photo Card */}
-              <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden p-1.5 bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 shadow-2xl">
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+                className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden p-1.5 bg-gradient-to-tr from-purple-500 via-pink-500 to-indigo-500 shadow-2xl"
+              >
                 <div className="relative w-full h-[340px] xs:h-[380px] sm:h-[440px] rounded-[24px] sm:rounded-[28px] overflow-hidden bg-slate-900">
                   <img
                     src={personalInfo.profileImage}
@@ -216,7 +317,7 @@ export default function Hero({ onOpenRegister }) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Floating Badge 1: Microservices Architecture (Top Left) */}
               <motion.div
@@ -264,8 +365,8 @@ export default function Hero({ onOpenRegister }) {
           {personalInfo.stats.map((stat, idx) => (
             <motion.div
               key={stat.title}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl glass-card relative overflow-hidden group transition-all shadow-sm"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl glass-card relative overflow-hidden group transition-all shadow-sm hover:shadow-md cursor-default"
             >
               <div className={`absolute top-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-gradient-to-bl ${stat.color} opacity-10 rounded-bl-full group-hover:scale-125 transition-transform duration-300`} />
               

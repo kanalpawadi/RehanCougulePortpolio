@@ -174,3 +174,101 @@ html.light {
 .animate-marquee-right:hover {
   animation-play-state: paused;
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Mouse-following ambient spotlight (desktop only, toggled by CursorSpotlight.jsx) */
+.cursor-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(520px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 85, 247, 0.07), transparent 60%);
+}
+
+.dark .cursor-spotlight {
+  background: radial-gradient(560px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(168, 85, 247, 0.1), transparent 60%);
+}
+
+/* Faint dot grid texture for hero/section backgrounds */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+}
+
+.dark .bg-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+}
+
+/* Animated shimmer for gradient headline words */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.text-shimmer {
+  background-size: 200% 200% !important;
+  animation: gradientShift 6s ease-in-out infinite;
+}
+
+/* Blinking caret for the typewriter role line */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: caretBlink 1s step-end infinite;
+}
+
+/* Fade marquee edges */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Rotating conic border used on highlighted cards */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderSpin {
+  to { --border-angle: 360deg; }
+}
+
+.animated-border {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--card-bg, #ffffff), var(--card-bg, #ffffff)) padding-box,
+    conic-gradient(from var(--border-angle), #a855f7, #ec4899, #06b6d4, #6366f1, #a855f7) border-box;
+  animation: borderSpin 6s linear infinite;
+}
+
+.dark .animated-border {
+  --card-bg: #161922;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-shimmer,
+  .animated-border,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .typing-caret {
+    animation: none !important;
+  }
+}

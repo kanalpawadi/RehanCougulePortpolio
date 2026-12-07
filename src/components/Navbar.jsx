@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles, GraduationCap, ArrowRight, ExternalLink } from 'lucide-react';
+import { Menu, X, Search, GraduationCap, ArrowRight, ExternalLink } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { personalInfo } from '../data/portfolioData';
 
@@ -10,6 +10,7 @@ const navLinks = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Courses', href: '#courses' },
+  { label: 'Roadmap', href: '#roadmap' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Education', href: '#education' },
   { label: 'Testimonials', href: '#testimonials' },
@@ -114,7 +115,17 @@ export default function Navbar({ onOpenRegister }) {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden sm:flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+              className="inline-flex items-center gap-2 p-2.5 xl:px-3 xl:py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors cursor-pointer"
+              aria-label="Search (Ctrl+K)"
+              title="Search (Ctrl+K)"
+            >
+              <Search className="w-4 h-4" />
+              <kbd className="hidden xl:inline text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+
             <ThemeToggle />
 
             <motion.button
@@ -129,7 +140,7 @@ export default function Navbar({ onOpenRegister }) {
           </div>
 
           {/* Mobile Menu Button & Mobile Theme Toggle */}
-          <div className="flex sm:hidden items-center gap-1.5 flex-shrink-0">
+          <div className="flex lg:hidden items-center gap-1.5 flex-shrink-0">
             <ThemeToggle className="p-2" />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -153,7 +164,7 @@ export default function Navbar({ onOpenRegister }) {
             transition={{ duration: 0.25 }}
             className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-[#FAF9F5] dark:bg-[#0c0e14] px-4 pt-3 pb-6 shadow-2xl overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-2 mb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4 max-w-3xl mx-auto">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
                 return (
@@ -173,7 +184,7 @@ export default function Navbar({ onOpenRegister }) {
               })}
             </div>
 
-            <div className="flex flex-col gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 max-w-3xl mx-auto">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
