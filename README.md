@@ -63,25 +63,23 @@ npm run build
 npm run preview
 ```
 
-### Deploy to Cloudflare Pages
+### Deploy to Cloudflare
 
-The project is ready for Cloudflare Pages (`wrangler.toml`, `public/_headers`, `.node-version`).
+The project deploys as a Cloudflare Worker serving static assets (`wrangler.toml`, `public/_headers`, `.node-version`).
 
-**Option A: connect the Git repository (auto-deploys on every push)**
+**Option A: connect the GitHub repository (auto-deploys on every push to `main`)**
 
-1. Push this repository to GitHub or GitLab.
-2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repository.
-3. Use these build settings:
+1. In the Cloudflare dashboard go to **Workers & Pages → Create → Import a repository** and pick this repository.
+2. Use these settings:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Vite (or None) |
+| Project name | `rehan-chougale-portfolio` *(must match `name` in `wrangler.toml`)* |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | *(leave empty)* |
-| Environment variable | `NODE_VERSION` = `22` *(optional, `.node-version` already sets it)* |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
 
-4. Click **Save and Deploy**. The site goes live at `https://<project-name>.pages.dev`; add a custom domain under **Custom domains** if needed.
+3. Click **Deploy**. The site goes live at `https://rehan-chougale-portfolio.<your-subdomain>.workers.dev`; add a custom domain under **Settings → Domains & Routes** if needed.
 
 **Option B: deploy from this computer with Wrangler**
 
@@ -89,11 +87,9 @@ The project is ready for Cloudflare Pages (`wrangler.toml`, `public/_headers`, `
 # One-time: sign in to your Cloudflare account in the browser
 npx wrangler login
 
-# Build and upload dist/ to Cloudflare Pages
+# Build and upload dist/ to Cloudflare
 npm run deploy
 ```
-
-The first run creates the `rehan-chougale-portfolio` Pages project (name set in `wrangler.toml`).
 
 ---
 

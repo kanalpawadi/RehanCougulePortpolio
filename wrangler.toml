@@ -1,5 +1,9 @@
-# Cloudflare Pages configuration
-# Deploy with:  npm run deploy   (first time: npx wrangler login)
+# Cloudflare Workers (static assets) configuration
+# The Worker name must match the project name in the Cloudflare dashboard.
+# Cloudflare builds with `npm run build` and deploys with `npx wrangler deploy`.
 name = "rehan-chougale-portfolio"
-pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
